@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="520pt" height="226pt" viewBox="0 0 520 226" role="img" aria-labelledby="title desc">
+  <title id="title">Energy-balanced joint ridge readout</title>
+  <desc id="desc">Two feature blocks from the same trial are standardized and mapped to fit-trial Gram matrices. The separately normalized kernels are mixed with 75 percent REVE and 25 percent task weights. One ridge system is fitted using early-session labels. All fitted state is reused for late-session queries.</desc>
+  <defs>
+    <style>
+      text {font-family:Arial,sans-serif;fill:#223143;font-size:7.5px}
+      .small {font-size:6.7px;fill:#465769}
+      .heading {font-size:9px;font-weight:700}
+      .label {font-weight:700}
+      .mid {text-anchor:middle}
+      .math {font-family:Georgia,serif;font-size:9px}
+      .flow,.wire {fill:none;stroke:#4a5b6d;stroke-width:.85;stroke-linecap:round;stroke-linejoin:round}
+      .flow {marker-end:url(#arr)}
+    </style>
+    <marker id="arr" viewBox="0 0 5 5" refX="4.6" refY="2.5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="#4a5b6d"/></marker>
+    <g id="matrix">
+      <rect width="25" height="25" fill="currentColor" opacity=".12"/>
+      <path d="M0 0h5v5H0zm5 5h5v5H5zm5 5h5v5h-5zm5 5h5v5h-5zm5 5h5v5h-5z" fill="currentColor" opacity=".7"/>
+      <path d="M15 0h5v5h-5zm0 5h5v5h-5zm-5 10h5v5h-5zM0 15h5v5H0zm5 0h5v5H5zm10-5h5v5h-5z" fill="currentColor" opacity=".34"/>
+      <path d="M0 0h25v25H0zm5 0v25m5-25v25m5-25v25m5-25v25M0 5h25M0 10h25M0 15h25M0 20h25" fill="none" stroke="currentColor" stroke-width=".42"/>
+    </g>
+    <g id="lock">
+      <path d="M2.5 4V2.8a2.1 2.1 0 0 1 4.2 0V4" fill="none" stroke="#354b60" stroke-width=".85"/>
+      <rect x="1" y="4" width="7.2" height="5.6" rx=".8" fill="#fff" stroke="#354b60" stroke-width=".8"/>
+      <circle cx="4.6" cy="6.6" r=".65" fill="#354b60"/>
+    </g>
+  </defs>
+  <rect width="520" height="226" fill="#fff"/>
+  <g id="readout">
+    <text x="12" y="19" class="heading">a  Fit on early-session trials</text>
+    <path d="M12 27H508" stroke="#c5d1dd" stroke-width=".65"/>
+    <text x="48" y="40" class="small mid">Same EEG trial</text>
+    <text x="134" y="40" class="small mid">Fit-only z-score</text>
+    <text x="212" y="40" class="small mid">Fit-trial Gram</text>
+    <text x="286" y="40" class="small mid">Unit energy</text>
+    <text x="384" y="40" class="small mid">Weighted kernel</text>
+    <text x="472" y="40" class="small mid">One ridge solve</text>
+    <g id="reve-block">
+      <rect x="20" y="52" width="54" height="19" fill="#f2f7fb" stroke="#4f83a6" stroke-width=".6"/>
+      <path d="M16 55h54v19H16z" fill="#e4eff7" stroke="#4f83a6" stroke-width=".6"/>
+      <path d="M16 61.33h54M16 67.67h54M25 55v19m9-19v19m9-19v19m9-19v19m9-19v19" fill="none" stroke="#6a9ab6" stroke-width=".5"/>
+      <rect x="25" y="55" width="9" height="6.33" fill="#8bb2cd"/><rect x="52" y="67.67" width="9" height="6.33" fill="#8bb2cd"/>
+      <text x="45" y="86" class="label mid">Ordered REVE</text>
+      <text x="45" y="96" class="small mid">66 × 512</text>
+    </g>
+    <g id="task-block">
+      <rect x="16" y="111" width="54" height="9" fill="#e0efe7" stroke="#4c7b67" stroke-width=".65"/>
+      <path d="M25 111v9m9-9v9m9-9v9m9-9v9m9-9v9" stroke="#679782" stroke-width=".55"/>
+      <rect x="34" y="111" width="9" height="9" fill="#98bfab"/>
+      <text x="45" y="131" class="label mid">Task features</text>
+      <text x="45" y="141" class="small mid">e.g., 408</text>
+    </g>
+    <path d="M74 64H97" class="flow"/>
+    <path d="M74 115H97" class="flow"/>
+    <rect x="101" y="53" width="65" height="22" rx="2" fill="#edf4f9" stroke="#83a6bd" stroke-width=".6"/>
+    <rect x="101" y="104" width="65" height="22" rx="2" fill="#eff6f1" stroke="#87aa98" stroke-width=".6"/>
+    <text x="134" y="67" class="math mid">(x<tspan baseline-shift="sub" font-size="6.7">R</tspan> − μ<tspan baseline-shift="sub" font-size="6.7">R</tspan>) / σ<tspan baseline-shift="sub" font-size="6.7">R</tspan></text>
+    <text x="134" y="118" class="math mid">(x<tspan baseline-shift="sub" font-size="6.7">T</tspan> − μ<tspan baseline-shift="sub" font-size="6.7">T</tspan>) / σ<tspan baseline-shift="sub" font-size="6.7">T</tspan></text>
+    <path d="M167 64H195" class="flow"/>
+    <path d="M167 115H195" class="flow"/>
+    <use xlink:href="#matrix" x="199" y="52" color="#4f83a6"/>
+    <use xlink:href="#matrix" x="199" y="103" color="#52836d"/>
+    <text x="211.5" y="88.5" class="math mid">G<tspan baseline-shift="sub" font-size="6.7">R</tspan></text>
+    <text x="211.5" y="139.5" class="math mid">G<tspan baseline-shift="sub" font-size="6.7">T</tspan></text>
+    <path d="M225 64H254" class="flow"/>
+    <path d="M225 115H254" class="flow"/>
+    <rect x="258" y="53" width="55" height="22" rx="2" fill="#edf4f9" stroke="#83a6bd" stroke-width=".6"/>
+    <rect x="258" y="104" width="55" height="22" rx="2" fill="#eff6f1" stroke="#87aa98" stroke-width=".6"/>
+    <text x="285.5" y="67" class="math mid">G<tspan baseline-shift="sub" font-size="6.7">R</tspan> / e<tspan baseline-shift="sub" font-size="6.7">R</tspan></text>
+    <text x="285.5" y="118" class="math mid">G<tspan baseline-shift="sub" font-size="6.7">T</tspan> / e<tspan baseline-shift="sub" font-size="6.7">T</tspan></text>
+    <path d="M313 64H339V79M313 115H339V99" class="wire"/>
+    <circle cx="339" cy="89" r="9" fill="#fff" stroke="#69788a" stroke-width=".7"/>
+    <text x="339" y="92" class="math mid">Σ</text>
+    <text x="328" y="57" class="small mid">.75</text>
+    <text x="328" y="129" class="small mid">.25</text>
+    <path d="M348 89H368" class="flow"/>
+    <use xlink:href="#matrix" x="372" y="76.5" color="#8165a1"/>
+    <text x="384.5" y="113" class="math mid">K</text>
+    <path d="M398 89H430" class="flow"/>
+    <rect x="434" y="73" width="74" height="31" rx="2" fill="#eee8f6" stroke="#8d79a8" stroke-width=".65"/>
+    <text x="471" y="86" class="math mid">(K + I) A = Y<tspan baseline-shift="sub" font-size="6.7">c</tspan></text>
+    <text x="471" y="99" class="small mid">λ = 1</text>
+    <use xlink:href="#lock" x="435" y="109"/>
+    <text x="474" y="116.5" class="small mid">Save fitted state</text>
+    <text x="508" y="140" class="small" text-anchor="end">Fit-trial matrices are schematic</text>
+  </g>
+  <g id="balance">
+    <path d="M12 149H508" stroke="#c5d1dd" stroke-width=".65"/>
+    <text x="12" y="164" class="heading">b  Training-kernel trace share</text>
+    <text x="12" y="175" class="small">BCIC2A · ADFCNN-derived + REVE</text>
+    <text x="142" y="191">Global normalization</text>
+    <text x="142" y="211">Normalized + weighted</text>
+    <rect x="227" y="183" width="2.15" height="10" fill="#639b83"/>
+    <rect x="229.15" y="183" width="177.85" height="10" fill="#6296ba"/>
+    <rect x="227" y="203" width="45" height="10" fill="#639b83"/>
+    <rect x="272" y="203" width="135" height="10" fill="#6296ba"/>
+    <rect x="424" y="160" width="6" height="6" fill="#639b83"/><text x="434" y="166" class="small">Task</text>
+    <rect x="470" y="160" width="6" height="6" fill="#6296ba"/><text x="480" y="166" class="small">REVE</text>
+    <text x="436" y="191" class="label mid">1.2%</text><text x="483" y="191" class="label mid">98.8%</text>
+    <text x="436" y="211" class="label mid">25.0%</text><text x="483" y="211" class="label mid">75.0%</text>
+  </g>
+</svg>

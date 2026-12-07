@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="520pt" height="226pt" viewBox="0 0 520 226" role="img" aria-labelledby="title desc">
+  <title id="title">SA-JEN with an interchangeable task encoder</title>
+  <desc id="desc">External adaptation supplies frozen REVE features. An early-session trial also passes through one selected task encoder. The two feature blocks fit a joint ridge readout using earlier-session fit trials. The same encoders and fitted readout predict later-session queries without updating.</desc>
+  <defs>
+    <style>
+      text {font-family:Arial,sans-serif;fill:#223143;font-size:7.4px}
+      .small {font-size:6.6px;fill:#465769}
+      .label {font-weight:700}
+      .heading {font-size:9.4px;font-weight:700}
+      .mid {text-anchor:middle}
+      .flow,.wire,.state {fill:none;stroke:#4a5b6d;stroke-width:.85;stroke-linecap:round;stroke-linejoin:round}
+      .flow {marker-end:url(#arr)}
+      .state {stroke:#30729b;stroke-dasharray:3 2;marker-end:url(#blue-arr)}
+      .blue {fill:#dcecf6;stroke:#447896;stroke-width:.65}
+      .green {fill:#e0efe7;stroke:#4c7b67;stroke-width:.65}
+      .violet {fill:#ebe5f4;stroke:#755e94;stroke-width:.65}
+    </style>
+    <marker id="arr" viewBox="0 0 5 5" refX="4.6" refY="2.5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="#4a5b6d"/></marker>
+    <marker id="blue-arr" viewBox="0 0 5 5" refX="4.6" refY="2.5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="#30729b"/></marker>
+    <g id="eeg">
+      <rect width="38" height="25" rx="2" fill="#fff" stroke="#9baab7" stroke-width=".65"/>
+      <path d="M3 8l3-1 3 2 3-4 2 6 4-4 3 2 3-1 3 2 3-3 5 1" fill="none" stroke="#487fa0" stroke-width=".75"/>
+      <path d="M3 17l3 1 3-3 3 3 3-5 3 4 3-1 3 3 3-4 3 1 5-1" fill="none" stroke="#598573" stroke-width=".75"/>
+    </g>
+    <g id="reve">
+      <rect class="blue" x="4" y="-4" width="34" height="21" rx="1.5"/>
+      <rect class="blue" x="2" y="-2" width="34" height="21" rx="1.5"/>
+      <rect class="blue" width="34" height="21" rx="1.5"/>
+      <path d="M6 4v13m4-13v13m4-13v13m4-13v13m4-13v13m4-13v13" stroke="#6896b2" stroke-width="1.25"/>
+    </g>
+    <g id="task">
+      <rect class="green" width="34" height="21" rx="1.5"/>
+      <path d="M6 5h7v11H6zm11 2h5v7h-5zm9 2h3v3h-3z" fill="#8eb5a4"/>
+      <path d="M13 10.5h4m5 0h4" stroke="#4c7b67" stroke-width=".7"/>
+    </g>
+    <g id="tokens">
+      <rect class="blue" width="28" height="14"/>
+      <path d="M7 0v14m7-14v14m7-14v14M0 4.67h28M0 9.33h28" fill="none" stroke="#6896b2" stroke-width=".55"/>
+    </g>
+    <g id="vector">
+      <rect class="green" width="28" height="8"/>
+      <path d="M7 0v8m7-8v8m7-8v8" stroke="#699784" stroke-width=".55"/>
+    </g>
+    <g id="ridge">
+      <rect class="violet" width="26" height="23" rx="2"/>
+      <path d="M5 5h11v12H5zm3.67 0v12m3.67-12v12M5 9h11M5 13h11m4-8h2v12h-2z" fill="none" stroke="#755e94" stroke-width=".65"/>
+    </g>
+    <g id="lock">
+      <path d="M2.5 4V2.8a2.1 2.1 0 0 1 4.2 0V4" fill="none" stroke="#354b60" stroke-width=".85"/>
+      <rect x="1" y="4" width="7.2" height="5.6" rx=".8" fill="#fff" stroke="#354b60" stroke-width=".8"/>
+      <circle cx="4.6" cy="6.6" r=".65" fill="#354b60"/>
+    </g>
+  </defs>
+  <rect width="520" height="226" fill="#fff"/>
+  <g id="panels">
+    <rect x="10" y="32" width="112" height="170" rx="3" fill="#f4f8fb"/>
+    <rect x="130" y="32" width="241" height="170" rx="3" fill="#f6f9f7"/>
+    <rect x="379" y="32" width="131" height="170" rx="3" fill="#f6f5fa"/>
+    <text x="10" y="21" class="heading">a  External adaptation</text>
+    <text x="130" y="21" class="heading">b  Early-session calibration</text>
+    <text x="379" y="21" class="heading">c  Late-session inference</text>
+  </g>
+  <g id="external">
+    <use xlink:href="#eeg" x="35" y="49"/><use xlink:href="#eeg" x="41" y="54"/><use xlink:href="#eeg" x="47" y="59"/>
+    <text x="66" y="97" class="label mid">Four MI-EEG sources</text>
+    <path d="M66 102V115" class="flow"/>
+    <use xlink:href="#reve" x="49" y="121"/>
+    <text x="66" y="156" class="mid">Adapt REVE with LoRA</text>
+    <text x="66" y="167" class="small mid">Session-aware objectives</text>
+    <text x="66" y="179" class="small mid">See Fig. 2</text>
+  </g>
+  <path d="M91 131H112V47H243V60" class="state"/>
+  <text x="149" y="43" class="small">Transfer adapted encoder</text>
+  <g id="early">
+    <use xlink:href="#eeg" x="143" y="94"/>
+    <text class="label mid" x="162" y="132">Labeled trial</text>
+    <path d="M181 106H192V75H217" class="flow"/>
+    <path d="M192 106V136H217" class="flow"/>
+    <circle cx="192" cy="106" r="1.55" fill="#4a5b6d"/>
+    <use xlink:href="#reve" x="221" y="65"/>
+    <use xlink:href="#lock" x="251" y="58"/>
+    <text x="239" y="99" class="label mid">Adapted REVE</text>
+    <path d="M260 75H279" class="flow"/>
+    <use xlink:href="#tokens" x="284" y="68"/>
+    <text x="298" y="93" class="small mid">Ordered tokens</text>
+    <path d="M314 75H324V106H332" class="flow"/>
+    <rect x="214" y="118" width="54" height="42" rx="2" fill="none" stroke="#68907e" stroke-width=".7" stroke-dasharray="2 1.5"/>
+    <use xlink:href="#task" x="224" y="126"/>
+    <text x="241" y="156" class="small label mid">Task encoder</text>
+    <text x="241" y="175" class="small mid">Select one backbone</text>
+    <path d="M268 136H279" class="flow"/>
+    <use xlink:href="#vector" x="284" y="132"/>
+    <text x="298" y="151" class="small mid">Pre-head features</text>
+    <path d="M314 136H324V106" class="wire"/>
+    <circle cx="324" cy="106" r="1.45" fill="#4a5b6d"/>
+    <use xlink:href="#ridge" x="336" y="94"/>
+    <text x="349" y="128" class="small label mid">Joint ridge</text>
+    <text x="349" y="138" class="small mid">See Fig. 3</text>
+    <path d="M142 182H359" stroke="#c8d5ce" stroke-width=".65"/>
+    <text x="250" y="193" class="small mid">Calibrate the selected task encoder and joint ridge on earlier data</text>
+  </g>
+  <path d="M353 143V155H429" class="state"/>
+  <text x="330" y="170" class="small mid">Locked readout state</text>
+  <g id="late">
+    <use xlink:href="#eeg" x="426" y="46"/>
+    <text x="445" y="83" class="label mid">Unlabeled query</text>
+    <path d="M445 88V96H415V102" class="flow"/>
+    <path d="M445 96H475V102" class="flow"/>
+    <use xlink:href="#reve" x="398" y="106"/><use xlink:href="#lock" x="428" y="99"/>
+    <use xlink:href="#task" x="458" y="106"/><use xlink:href="#lock" x="487" y="99"/>
+    <text x="414" y="137" class="small mid">Same REVE</text>
+    <text x="475" y="137" class="small mid">Same task encoder</text>
+    <path d="M413 140V145H445M475 140V145H445" class="wire"/>
+    <path d="M445 145V148" class="flow"/>
+    <use xlink:href="#ridge" x="432" y="149"/>
+    <use xlink:href="#lock" x="454" y="144"/>
+    <path d="M445 173V180" class="flow"/>
+    <path d="M436 188v-4h3v4m4 0v-7h3v7m4 0v-3h3v3" fill="#8c74a8" stroke="#8c74a8" stroke-width=".7"/>
+    <text x="445" y="197" class="small label mid">MI prediction</text>
+  </g>
+  <path d="M12 215H26" class="flow"/><text x="30" y="218" class="small">Data / features</text>
+  <path d="M94 215H108" class="state"/><text x="112" y="218" class="small">Weight / fitted-state transfer</text>
+  <use xlink:href="#lock" x="220" y="209"/><text x="232" y="218" class="small">Frozen / locked</text>
+  <text x="510" y="218" class="small" text-anchor="end">No late-session fitting or recalibration</text>
+</svg>

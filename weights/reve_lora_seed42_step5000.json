@@ -1,0 +1,16 @@
+{
+  "base": [
+    "brain-bzh/reve-base",
+    "dc2a075c287bb2f6c04ee5875bd79535a0f7dba6"
+  ],
+  "positions": [
+    "brain-bzh/reve-positions",
+    "befa5b57a455b77cf302daf610c2e9ed8140bace"
+  ],
+  "rank": 4,
+  "alpha": 8,
+  "seed": 42,
+  "step": 5000,
+  "source_checkpoint_sha256": "6839fa88e730b2978965364dc697d28ff2b92d9d72e771c08ae82eba938c827d",
+  "sha256": "39a246103acf6e47800ad721510aa2ba8ba8bee5a889e8bf97f136ff245aa31b"
+}

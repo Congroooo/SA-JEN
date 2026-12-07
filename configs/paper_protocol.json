@@ -1,0 +1,32 @@
+{
+  "scope": "Paper protocol reference; the public feature-level CLI does not train the encoders.",
+  "adaptation": {
+    "sources": ["Lee2019", "Kumar2024", "BCIC-IV-2b", "PhysioNet MI"],
+    "seeds": [42, 12, 2026],
+    "classifier_warmup_updates": 500,
+    "warmup_updates_by_source_seed42": {"Lee2019": 134, "Kumar2024": 133, "BCIC-IV-2b": 133, "PhysioNet MI": 100},
+    "reported_lora_endpoint_updates": 5000,
+    "cosine_schedule_horizon_updates": 11900,
+    "lora_rank": 4,
+    "lora_alpha": 8,
+    "trial_budget_per_update": 32,
+    "adapter_learning_rate": 0.0001,
+    "other_trainable_parameters_learning_rate": 0.001,
+    "gradient_clip_norm": 1.0,
+    "session_risk_fraction": 0.25,
+    "masked_reconstruction_loss_weight": 0.1,
+    "mask_ratio": 0.5,
+    "session_risk_step_size": 0.01,
+    "session_risk_ema": 0.9
+  },
+  "downstream": {
+    "cohorts": ["BCIC2A", "MI4", "Pan2025"],
+    "encoders": ["ADFCNN-derived", "IFNet V2", "EEGNet", "FBCNet", "TCFormer", "EEG Conformer"],
+    "reference_reve_kernel_weight": 0.5,
+    "shared_table_reve_kernel_weight": 0.75,
+    "weight_grid": [0.0, 0.25, 0.4, 0.5, 0.6, 0.75, 1.0],
+    "fit_session": "earlier",
+    "test_session": "later",
+    "bootstrap_unit": "participant"
+  }
+}

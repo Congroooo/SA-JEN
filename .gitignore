@@ -1,0 +1,13 @@
+__pycache__/
+.venv/
+.env
+rendered/
+*.npz
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+!weights/reve_lora_seed42_step5000.safetensors
+*.gdf
+*.edf
+*.mat

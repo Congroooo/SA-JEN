@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="520pt" height="247pt" viewBox="0 0 520 247" role="img" aria-labelledby="title desc">
+  <title id="title">Session-aware external adaptation of REVE</title>
+  <desc id="desc">Each source update samples trials from the sessions of one participant. Unmasked classification and masked token reconstruction share a frozen REVE backbone with trainable low-rank adapters. The classification objective uses session weights saved from the previous visit; detached current risks update the next visit's weights. Masked neighbors that overlap targets are hidden but do not enter reconstruction loss.</desc>
+  <defs>
+    <style>
+      text {font-family:Arial,sans-serif;fill:#223143;font-size:7.4px}
+      .small {font-size:6.7px;fill:#465769}
+      .heading {font-size:9.3px;font-weight:700}
+      .label {font-weight:700}
+      .mid {text-anchor:middle}
+      .math {font-family:Georgia,serif;font-size:8.5px}
+      .line,.flow,.reuse {fill:none;stroke:#4a5b6d;stroke-width:.8;stroke-linecap:round;stroke-linejoin:round}
+      .flow {marker-end:url(#arrow)}
+      .reuse {stroke:#2e7098;stroke-dasharray:3 2;marker-end:url(#blue-arrow)}
+    </style>
+    <marker id="arrow" viewBox="0 0 5 5" refX="4.6" refY="2.5" markerWidth="5.4" markerHeight="5.4" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="#4a5b6d"/></marker>
+    <marker id="blue-arrow" viewBox="0 0 5 5" refX="4.6" refY="2.5" markerWidth="5.4" markerHeight="5.4" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="#2e7098"/></marker>
+    <pattern id="guard" width="3" height="3" patternUnits="userSpaceOnUse">
+      <rect width="3" height="3" fill="#f6eddb"/><path d="M-1 1L1-1M0 3L3 0M2 4L4 2" stroke="#b58e58" stroke-width=".6"/>
+    </pattern>
+    <g id="eeg">
+      <rect width="30" height="16" rx="1.5" fill="#fff" stroke="#9baab7" stroke-width=".65"/>
+      <path d="M3 6l3-2 2 4 3-5 3 4 3-1 3 3 3-4 4 1" fill="none" stroke="#487fa0" stroke-width=".66"/>
+      <path d="M3 12l3-1 2 2 3-3 3 3 3-1 3 1 3-3 4 2" fill="none" stroke="#598573" stroke-width=".66"/>
+    </g>
+    <g id="grid">
+      <rect width="33" height="15" fill="#dcecf6" stroke="#447896" stroke-width=".6"/>
+      <path d="M6.6 0v15m6.6-15v15m6.6-15v15m6.6-15v15M0 5h33M0 10h33" stroke="#6896b2" stroke-width=".5"/>
+    </g>
+    <g id="lock">
+      <path d="M2.5 4V2.8a2.1 2.1 0 0 1 4.2 0V4" fill="none" stroke="#354b60" stroke-width=".85"/>
+      <rect x="1" y="4" width="7.2" height="5.6" rx=".8" fill="#fff" stroke="#354b60" stroke-width=".8"/>
+      <circle cx="4.6" cy="6.6" r=".65" fill="#354b60"/>
+    </g>
+  </defs>
+  <rect width="520" height="247" fill="#fff"/>
+  <text x="12" y="18" class="heading">a  One encoder, two training views</text>
+  <path d="M12 26H508" stroke="#c5d1dd" stroke-width=".65"/>
+  <g id="trial-batch">
+    <text x="45" y="46" class="small label mid">One source subject</text>
+    <use xlink:href="#eeg" x="29" y="60"/>
+    <use xlink:href="#eeg" x="29" y="84"/>
+    <use xlink:href="#eeg" x="29" y="108"/>
+    <text x="19" y="70" class="small mid">S₁</text>
+    <text x="19" y="94" class="small mid">S₂</text>
+    <text x="19" y="118" class="small mid">S₃</text>
+    <path d="M60 68H70V116H60M60 92H70" class="line"/>
+    <text x="45" y="138" class="small mid">Session-balanced batch</text>
+  </g>
+  <g id="views">
+    <path d="M70 92H81V64H95" class="flow"/>
+    <path d="M81 92V113H95" class="flow"/>
+    <circle cx="81" cy="92" r="1.35" fill="#4a5b6d"/>
+    <use xlink:href="#grid" x="100" y="56.5"/>
+    <text x="116.5" y="82" class="small mid">Unmasked</text>
+    <use xlink:href="#grid" x="100" y="105.5"/>
+    <rect x="106.6" y="110.5" width="19.8" height="5" fill="#cf9c60" stroke="#946839" stroke-width=".55"/>
+    <path d="M113.2 110.5v5m6.6-5v5" stroke="#946839" stroke-width=".55"/>
+    <text x="116.5" y="131" class="small mid">Masked</text>
+    <path d="M136 64H161" class="flow"/>
+    <path d="M136 113H161" class="flow"/>
+  </g>
+  <g id="shared-encoder">
+    <rect x="164" y="36" width="110" height="105" rx="2.5" fill="#edf5fa" stroke="#8bacbf" stroke-width=".65"/>
+    <use xlink:href="#lock" x="171" y="40"/>
+    <text x="221" y="48" class="label mid">Shared REVE</text>
+    <path d="M169 64H263M169 113H263" stroke="#6695b3" stroke-width=".9"/>
+    <g fill="#d5e8f4" stroke="#628da9" stroke-width=".7">
+      <rect x="177" y="55" width="12" height="68" rx="1.2"/>
+      <rect x="196" y="55" width="12" height="68" rx="1.2"/>
+      <rect x="215" y="55" width="12" height="68" rx="1.2"/>
+      <rect x="234" y="55" width="12" height="68" rx="1.2"/>
+      <rect x="253" y="55" width="12" height="68" rx="1.2"/>
+    </g>
+    <g fill="#e9ba80" stroke="#9b7041" stroke-width=".65">
+      <rect x="184" y="76" width="8" height="6" rx="1"/>
+      <rect x="203" y="76" width="8" height="6" rx="1"/>
+      <rect x="222" y="76" width="8" height="6" rx="1"/>
+      <rect x="241" y="76" width="8" height="6" rx="1"/>
+      <rect x="260" y="76" width="8" height="6" rx="1"/>
+    </g>
+    <path d="M172 64H268M172 113H268" stroke="#6695b3" stroke-width=".7" stroke-dasharray="1 1.2"/>
+    <rect x="188" y="86" width="64" height="13" rx="1.5" fill="#edf5fa"/>
+    <text x="220" y="95" class="small mid">LoRA · rank 4</text>
+    <text x="219" y="134" class="small mid">22 frozen backbone blocks</text>
+  </g>
+  <g id="objectives">
+    <path d="M274 64H290" class="flow"/>
+    <path d="M274 113H290" class="flow"/>
+    <path d="M295 56H320L332 64L320 72H295Z" fill="#f6e6cf" stroke="#946839" stroke-width=".65"/>
+    <path d="M299 60H317M299 64H320M299 68H317" stroke="#946839" stroke-width=".65"/>
+    <text x="313" y="83" class="small label mid">Pool + classifier</text>
+    <path d="M295 105H320L332 113L320 121H295Z" fill="#f6e6cf" stroke="#946839" stroke-width=".65"/>
+    <path d="M299 109h5v8h-5zm8 0h5v8h-5zm8 0h5v8h-5z" fill="none" stroke="#946839" stroke-width=".65"/>
+    <text x="313" y="132" class="small label mid">Token reconstruction</text>
+    <path d="M333 64H349" class="flow"/>
+    <path d="M333 113H349" class="flow"/>
+    <rect x="352" y="52" width="73" height="24" rx="2" fill="#f6eaf3" stroke="#a17d99" stroke-width=".65"/>
+    <text x="388.5" y="62" class="label mid">Weighted CE</text>
+    <text x="388.5" y="70.5" class="small mid">Across sessions · b</text>
+    <rect x="352" y="101" width="73" height="24" rx="2" fill="#f3eee5" stroke="#ab9771" stroke-width=".65"/>
+    <text x="388.5" y="111" class="label mid">Uniform MSE</text>
+    <text x="388.5" y="119.5" class="small mid">Across sessions · c</text>
+    <path d="M426 64H450V81" class="flow"/>
+    <path d="M426 113H450V100" class="flow"/>
+    <text x="436" y="123" class="small">0.1×</text>
+    <circle cx="450" cy="90.5" r="8.5" fill="#eee8f6" stroke="#8d79a8" stroke-width=".7"/>
+    <text x="450" y="93.5" class="math mid">+</text>
+    <path d="M459 90.5H469" class="flow"/>
+    <text x="490" y="88" class="label mid">Joint loss</text>
+    <text x="490" y="99" class="small mid">CE + 0.1 MSE</text>
+  </g>
+  <path d="M12 149H508" stroke="#c5d1dd" stroke-width=".65"/>
+  <path d="M264 158V228" stroke="#d9e1e7" stroke-width=".65"/>
+  <g id="risk">
+    <text x="12" y="164" class="heading">b  SessionDRO: reweight the next visit</text>
+    <text x="47" y="179" class="small mid">Stored weights</text>
+    <rect x="17" y="187" width="59" height="9" fill="#f4e7f0" stroke="#a17d99" stroke-width=".55"/>
+    <rect x="17" y="187" width="44.25" height="9" fill="#bdd8e9"/>
+    <path d="M61.25 187v9" stroke="#a17d99" stroke-width=".65"/>
+    <text x="39" y="193.6" class="small label mid">75%</text>
+    <text x="68.5" y="193.6" class="small label mid">25%</text>
+    <text x="47" y="206.5" class="small mid">Uniform + adaptive</text>
+    <path d="M78 192H100" class="flow"/>
+    <path d="M109 197h35" stroke="#86617e" stroke-width=".7"/>
+    <path d="M114 197v-7h5v7m5 0v-13h5v13m5 0v-9h5v9" fill="#b28eaa"/>
+    <text x="126.5" y="179" class="small mid">Current visit</text>
+    <text x="126.5" y="206.5" class="small mid">Unweighted CE risks</text>
+    <path d="M147 192H165" class="flow"/>
+    <path d="M174 197h36" stroke="#86617e" stroke-width=".7"/>
+    <path d="M179 197v-5h5v5m5 0v-11h5v11m5 0v-7h5v7" fill="#b28eaa"/>
+    <text x="192" y="179" class="small mid">Detached EMA update</text>
+    <text x="192" y="206.5" class="small mid">Risk state</text>
+    <path d="M214 192H249V225H46V211" class="reuse"/>
+    <text x="150" y="219.5" class="small mid">Next visit to the same subject</text>
+  </g>
+  <g id="mask">
+    <text x="276" y="164" class="heading">c  Overlap-guarded reconstruction</text>
+    <text x="327" y="177.5" class="small mid">Time patches</text>
+    <text x="277" y="201" class="small" transform="rotate(-90 277 201)">Channels</text>
+    <rect x="289" y="183" width="80" height="24" fill="#dcecf6" stroke="#447896" stroke-width=".65"/>
+    <rect x="305" y="191" width="16" height="8" fill="url(#guard)"/>
+    <rect x="321" y="191" width="16" height="8" fill="#dfae72"/>
+    <rect x="337" y="191" width="16" height="8" fill="url(#guard)"/>
+    <path d="M305 183v24m16-24v24m16-24v24m16-24v24M289 191h80M289 199h80" fill="none" stroke="#6896b2" stroke-width=".55"/>
+    <text x="329" y="221.5" class="small mid">Only the target enters MSE</text>
+    <rect x="387" y="178" width="8" height="7" fill="#dfae72" stroke="#9b7041" stroke-width=".55"/>
+    <text x="400" y="184.5" class="small">Target · hidden and reconstructed</text>
+    <rect x="387" y="192" width="8" height="7" fill="url(#guard)" stroke="#9b7041" stroke-width=".55"/>
+    <text x="400" y="198.5" class="small">Overlapping neighbor · hidden only</text>
+    <rect x="387" y="206" width="8" height="7" fill="#dcecf6" stroke="#447896" stroke-width=".55"/>
+    <text x="400" y="212.5" class="small">Visible context</text>
+  </g>
+  <path d="M12 231H508" stroke="#c5d1dd" stroke-width=".65"/>
+  <rect x="12" y="236" width="7" height="6" rx="1" fill="#e9ba80" stroke="#9b7041" stroke-width=".55"/>
+  <text x="23" y="241.5" class="small">Trainable: LoRA, both heads and mask embedding</text>
+  <text x="508" y="241.5" class="small" text-anchor="end">Transfer adapted REVE only</text>
+</svg>
